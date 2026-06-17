@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Test Receiver</title>
+</head>
+<body>
+<h2>Security Test Receiver</h2>
+
+<p>
+    This page represents a safe receiver page for the WebView security lab.
+</p>
+
+<p>
+    The original lab concept involved showing how exposed WebView data could be sent
+    somewhere unsafe. This portfolio version does not collect, transmit, or store cookies.
+</p>
+
+<p id="receiver-status">
+    Receiver status: no data received.
+</p>
+
+<script>
+    // Safe demo function only. No cookies or sensitive data are collected.
+    function showReceiverDemo() {
+        document.getElementById("receiver-status").textContent =
+            "Receiver status: demo page loaded without collecting data.";
+    }
+
+    console.log("Receiver demo loaded. No data is collected.");
+</script>
+</body>
+</html>

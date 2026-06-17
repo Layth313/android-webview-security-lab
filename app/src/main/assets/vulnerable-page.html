@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vulnerable WebView Demo Page</title>
+</head>
+<body>
+<h2>Vulnerable WebView Input Demo</h2>
+
+<p>
+    This page reads a query parameter from the URL. In the insecure WebView mode,
+    JavaScript is enabled, so the query input can be treated as executable script.
+</p>
+
+<p>
+    In safer mode, JavaScript is disabled, so the same query input should not execute.
+</p>
+
+<p id="status">
+    Query status: no script has executed.
+</p>
+
+<p id="demo-output">
+    Demo output: page behavior has not changed.
+</p>
+
+<noscript>
+    <p>
+        Safer mode result: JavaScript is disabled, so the query input did not execute.
+    </p>
+</noscript>
+
+<script>
+    function markDemoExecuted() {
+        document.getElementById("status").textContent =
+            "Query status: demo query parameter was processed.";
+
+        document.getElementById("demo-output").textContent =
+            "Demo output: script execution was triggered by query input.";
+    }
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.has("q")) {
+        // Intentionally unsafe for demonstration purposes.
+        // This shows why untrusted input should never be treated as executable code.
+        const script = document.createElement("script");
+        script.innerHTML = params.get("q");
+        document.body.appendChild(script);
+    }
+</script>
+</body>
+</html>
